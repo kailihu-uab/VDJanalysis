@@ -383,15 +383,15 @@ dev.off()
 
 data <- read.csv ("/Users/kailihu/Library/CloudStorage/OneDrive-UAB-TheUniversityofAlabamaatBirmingham/VDJ_project/Flairr_IGHV_across_IGHG.csv", row.names = 1)
 
-df <- as.data.frame(Flairr_IGHV_across_IGHG)
+f <- as.data.frame(Flairr_IGHV_across_IGHG)
 selected_colsG1 <- c("G1_IGHV1","G1_IGHV2","G1_IGHV3","G1_IGHV4","G1_IGHV5","G1_IGHV6","G1_IGHV7")
 selected_colsG2 <- c("G2_IGHV1","G2_IGHV2","G2_IGHV3","G2_IGHV4","G2_IGHV5","G2_IGHV6","G2_IGHV7")
 selected_colsG3 <- c("G3_IGHV1","G3_IGHV2","G3_IGHV3","G3_IGHV4","G3_IGHV5","G3_IGHV6","G3_IGHV7")
 selected_colsG4 <- c("G4_IGHV1","G4_IGHV2","G4_IGHV3","G4_IGHV4","G4_IGHV5","G4_IGHV6","G4_IGHV7")
 
 df_long <- reshape2::melt(df, id.vars = NULL) 
-df_f <- subset(df_long, variable %in% selected_colsG3)
-df_f$variable <- factor(df_f$variable, levels = selected_colsG3)
+df_f <- subset(df_long, variable %in% selected_colsG4)
+df_f$variable <- factor(df_f$variable, levels = selected_colsG4)
 df_f <- na.omit(df_f)
 
 plot1 <- df_f %>%
@@ -402,15 +402,15 @@ plot1 <- df_f %>%
   theme_ipsum() +
   theme(
     legend.position = "none",
-    axis.title.y = element_text(color = "black", size = 24, hjust = 0.5),
-    plot.title = element_text(color = "black", size = 24, hjust = 0.5),
+    axis.title.y = element_text(color = "black", size = 20, hjust = 0.5),
+    plot.title = element_text(color = "black", size = 20, hjust = 0.5),
     axis.text.x = element_text(color = "black", size = 0, angle = 90, vjust = 0.5, hjust = 1),
-    axis.text.y = element_text(color = "black",size = 24),
+    axis.text.y = element_text(color = "black",size = 20),
     panel.grid.major = element_blank(),
     panel.grid.minor = element_blank(),
     panel.border = element_rect(color = "black", fill = NA, size = 1)
   ) +
-  ggtitle("IGHV subclass distribution in IGHG1") +
+  ggtitle("IGHV subgroups distribution in IGHG1") +
   xlab("") +
   ylab("Percentage")
 
@@ -422,15 +422,15 @@ plot2 <- df_f %>%
   theme_ipsum() +
   theme(
     legend.position = "none",
-    axis.title.y = element_text(color = "black", size = 24, hjust = 0.5),
-    plot.title = element_text(color = "black", size = 24, hjust = 0.5),
+    axis.title.y = element_text(color = "black", size = 20, hjust = 0.5),
+    plot.title = element_text(color = "black", size = 20, hjust = 0.5),
     axis.text.x = element_text(color = "black", size = 0, angle = 90, vjust = 0.5, hjust = 1),
-    axis.text.y = element_text(color = "black",size = 24),
+    axis.text.y = element_text(color = "black",size = 20),
     panel.grid.major = element_blank(),
     panel.grid.minor = element_blank(),
     panel.border = element_rect(color = "black", fill = NA, size = 1)
   ) +
-  ggtitle("IGHV subclass distribution in IGHG2") +
+  ggtitle("IGHV subgroups distribution in IGHG2") +
   xlab("") +
   ylab("Percentage")
 
@@ -442,15 +442,15 @@ plot3 <- df_f %>%
   theme_ipsum() +
   theme(
     legend.position = "none",
-    axis.title.y = element_text(color = "black", size = 24, hjust = 0.5),
-    plot.title = element_text(color = "black", size = 24, hjust = 0.5),
+    axis.title.y = element_text(color = "black", size = 20, hjust = 0.5),
+    plot.title = element_text(color = "black", size = 20, hjust = 0.5),
     axis.text.x = element_text(color = "black", size = 0, angle = 90, vjust = 0.5, hjust = 1),
-    axis.text.y = element_text(color = "black",size = 24),
+    axis.text.y = element_text(color = "black",size = 20),
     panel.grid.major = element_blank(),
     panel.grid.minor = element_blank(),
     panel.border = element_rect(color = "black", fill = NA, size = 1)
   ) +
-  ggtitle("IGHV subclass distribution in IGHG3") +
+  ggtitle("IGHV subgroups distribution in IGHG3") +
   xlab("") +
   ylab("Percentage")
 
@@ -462,15 +462,15 @@ plot4 <- df_f %>%
   theme_ipsum() +
   theme(
     legend.position = "none",
-    axis.title.y = element_text(color = "black", size = 24, hjust = 0.5),
-    plot.title = element_text(color = "black", size = 24, hjust = 0.5),
-    axis.text.x = element_text(color = "black", size = 0, angle = 90, vjust = 0.5, hjust = 1),
-    axis.text.y = element_text(color = "black",size = 24),
+    axis.title.y = element_text(color = "black", size = 20, hjust = 0.5),
+    plot.title = element_text(color = "black", size = 20, hjust = 0.5),
+    axis.text.x = element_text(color = "black", size = 16, angle = 0, vjust = 0.5, hjust = 0.5),
+    axis.text.y = element_text(color = "black",size = 20),
     panel.grid.major = element_blank(),
     panel.grid.minor = element_blank(),
     panel.border = element_rect(color = "black", fill = NA, size = 1)
   ) +
-  ggtitle("IGHV subclass distribution in IGHG4") +
+  ggtitle("IGHV subgroups distribution in IGHG4") +
   xlab("") +
   ylab("Percentage")
 
